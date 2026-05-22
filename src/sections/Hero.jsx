@@ -5,6 +5,7 @@ import {
   SiReact, SiNodedotjs, SiMongodb, SiExpress, SiTailwindcss, SiJavascript, SiGit,
 } from "react-icons/si";
 import ParticleField from "@/components/ParticleField";
+import resumePDF from "@/assets/Tamilan-resume1.pdf"; // Import your resume from assets
 
 const floatingIcons = [
   { Icon: SiReact, color: "#61DAFB", x: "5%", y: "20%", delay: 0 },
@@ -16,6 +17,17 @@ const floatingIcons = [
 ];
 
 export default function Hero() {
+  // Function to handle resume download from assets
+  const handleResumeDownload = () => {
+    // Create a temporary anchor element to trigger download
+    const link = document.createElement('a');
+    link.href = resumePDF;
+    link.download = 'Tamilan_R_Resume.pdf'; // Download with this filename
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   return (
     <section
       id="home"
@@ -120,9 +132,9 @@ export default function Hero() {
           <a href="#projects" className="btn-neon">
             View Projects <FiArrowRight />
           </a>
-          <a href="#" className="btn-ghost-neon">
+          <button onClick={handleResumeDownload} className="btn-ghost-neon cursor-pointer">
             <FiDownload /> Download Resume
-          </a>
+          </button>
           <a href="#contact" className="btn-ghost-neon">
             <FiMail /> Contact Me
           </a>
@@ -134,21 +146,21 @@ export default function Hero() {
           transition={{ delay: 1.8, duration: 0.8 }}
           className="mt-10 flex items-center justify-center gap-4"
         >
-          {[
-            { Icon: FiGithub, href: "https://github.com" },
-            { Icon: FiLinkedin, href: "https://linkedin.com" },
-            { Icon: FiInstagram, href: "https://instagram.com" },
-          ].map(({ Icon, href }, i) => (
-            <a
-              key={i}
-              href={href}
-              target="_blank"
-              rel="noreferrer"
-              className="grid h-11 w-11 place-items-center rounded-xl glass transition hover:border-[var(--neon-purple)]/60 hover:shadow-[0_0_25px_var(--neon-purple)]"
-            >
-              <Icon size={18} />
-            </a>
-          ))}
+          <SocialIcon 
+            Icon={FiGithub} 
+            href="https://github.com/tamilanr41/" 
+            label="GitHub" 
+          />
+          <SocialIcon 
+            Icon={FiLinkedin} 
+            href="https://www.linkedin.com/in/tamilan-r-a76773289" 
+            label="LinkedIn" 
+          />
+          <SocialIcon 
+            Icon={FiInstagram} 
+            href="https://www.instagram.com/__.tamizhan__" 
+            label="Instagram" 
+          />
         </motion.div>
       </div>
 
@@ -158,8 +170,28 @@ export default function Hero() {
         transition={{ duration: 2, repeat: Infinity }}
         className="absolute bottom-8 left-1/2 -translate-x-1/2 font-mono text-xs text-muted-foreground"
       >
-         ↓
+        ↓ SCROLL ↓
       </motion.div>
     </section>
+  );
+}
+
+// Social Icon Component
+function SocialIcon({ Icon, href, label }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group relative grid h-11 w-11 place-items-center rounded-xl glass transition-all duration-300 hover:border-[var(--neon-purple)]/60 hover:shadow-[0_0_25px_var(--neon-purple)] hover:scale-110"
+      aria-label={label}
+    >
+      <Icon size={18} className="transition-colors group-hover:text-[var(--neon-cyan)]" />
+      
+      {/* Tooltip */}
+      <span className="absolute -top-8 left-1/2 -translate-x-1/2 rounded bg-black/80 px-2 py-1 text-[10px] opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none whitespace-nowrap z-20">
+        {label}
+      </span>
+    </a>
   );
 }

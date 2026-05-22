@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { FiExternalLink, FiGithub } from "react-icons/fi";
 import { projects } from "@/data/portfolio";
 
-const categories = ["All", "Full Stack", "Mobile", "AI"];
+const categories = ["All", "Full Stack", "Mobile", "Fintech"]; // Updated categories
 
 function ProjectCard({ p, i }) {
   const handleMouseMove = (e) => {
@@ -13,6 +13,7 @@ function ProjectCard({ p, i }) {
     const y = (e.clientY - rect.top) / rect.height - 0.5;
     card.style.transform = `perspective(1000px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-4px)`;
   };
+  
   const handleMouseLeave = (e) => {
     e.currentTarget.style.transform = "";
   };
@@ -61,11 +62,21 @@ function ProjectCard({ p, i }) {
         </div>
 
         <div className="mt-6 flex gap-3">
-          <a href={p.demo} className="btn-neon flex-1 text-sm" target="_blank" rel="noreferrer">
+          <a 
+            href={p.demo} 
+            className="btn-neon flex-1 text-sm inline-flex items-center justify-center gap-2" 
+            target="_blank" 
+            rel="noopener noreferrer"
+          >
             <FiExternalLink /> Live Demo
           </a>
-          <a href={p.github} className="btn-ghost-neon text-sm" target="_blank" rel="noreferrer">
-            <FiGithub />
+          <a 
+            href={p.github} 
+            className="btn-ghost-neon text-sm inline-flex items-center justify-center p-2" 
+            target="_blank" 
+            rel="noopener noreferrer"
+          >
+            <FiGithub size={18} />
           </a>
         </div>
       </div>
@@ -75,6 +86,7 @@ function ProjectCard({ p, i }) {
 
 export default function Projects() {
   const [filter, setFilter] = useState("All");
+  
   const filtered = useMemo(
     () => (filter === "All" ? projects : projects.filter((p) => p.category === filter)),
     [filter]
@@ -99,12 +111,12 @@ export default function Projects() {
             </h2>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 rounded-full glass p-1.5">
+          <div className="flex flex-wrap items-center justify-center gap-2 rounded-full glass p-1.5">
             {categories.map((c) => (
               <button
                 key={c}
                 onClick={() => setFilter(c)}
-                className={`rounded-full px-4 py-1.5 text-sm transition-all ${
+                className={`rounded-full px-4 py-1.5 text-sm transition-all duration-300 ${
                   filter === c
                     ? "bg-gradient-to-r from-[var(--neon-blue)] to-[var(--neon-purple)] text-white shadow-[0_0_20px_var(--neon-purple)]"
                     : "text-muted-foreground hover:text-foreground"
@@ -123,6 +135,13 @@ export default function Projects() {
             ))}
           </AnimatePresence>
         </motion.div>
+
+        {/* Optional: Show message when no projects */}
+        {filtered.length === 0 && (
+          <div className="py-20 text-center text-muted-foreground">
+            No projects found in this category
+          </div>
+        )}
       </div>
     </section>
   );
